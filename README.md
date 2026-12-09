@@ -14,7 +14,11 @@ npm run build
 npm run demo
 ```
 
-Open the URL printed by Vite. Read the door log and use the intercom. Advance in one- or ten-second steps to play. To compare outcomes, advance to 40 s, try routing the reserve, and finish at 60 s. Rewind to 39 s with the timeline, select **Ramificar aqui**, route the reserve, and finish the new branch. Select either branch to see its events and compare the first actions after the split. Branches are kept in memory for the current page session.
+Open the URL printed by Vite. Click the room or focus it with Tab. Move with WASD or the arrow keys and press E beside the intercom, panel or door. The game displays the interaction prompt when you are in range. Use the timeline controls to advance in one- or ten-second steps. Walking does not advance the clock.
+
+To compare outcomes, stand next to the panel, advance to 40 s, focus the room and press E to try routing the reserve. Rewind to 39 s and select **Ramificar aqui**. Focus the room and press E again. Advance both branches to 60 s and select each branch to compare its actions and outcome.
+
+Phaser renders the pixel-art room, movement and collision. React hosts the timeline and sends interactions to the TypeScript simulation. The avatar stays where you walked it when you review or switch branches. The version 1 replay records the three scene interactions, while branches live in the current page session.
 
 The terminal demo plays the original and its branch. Only the time of the third action changes, from second 40 to second 39.
 

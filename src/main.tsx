@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { forkReplay, scenario, sceneText, simulate } from './simulation.ts'
 import type { ActionKind, Replay } from './simulation.ts'
+import { Room } from './Room.tsx'
 import './style.css'
 
 type Branch = {
@@ -17,9 +18,9 @@ const initial: Branch = {
 }
 
 const controls = [
-  { kind: 'use-intercom', label: 'Chamar no interfone', device: 'Interfone' },
-  { kind: 'route-reserve', label: 'Direcionar reserva', device: 'Painel elétrico' },
-  { kind: 'read-door-log', label: 'Ler registro da porta', device: 'Porta interna' },
+  { kind: 'use-intercom', label: 'Chamar no interfone' },
+  { kind: 'route-reserve', label: 'Direcionar reserva' },
+  { kind: 'read-door-log', label: 'Ler registro da porta' },
 ] as const
 
 const actionLabel = (kind: ActionKind) => controls.find(control => control.kind === kind)?.label
@@ -71,18 +72,7 @@ function App() {
         <div className="clock" aria-label={at + ' segundos de 60'}>{at === scenario.duration ? '01:00' : '00:' + String(at).padStart(2, '0')}</div>
       </header>
 
-      <section className="room" aria-label="Sala de controle">
-        {controls.map(({ kind, label, device }) => (
-          <div className={'device ' + kind} key={kind}>
-            <span className="device-name">{device}</span>
-            <div className="device-face" aria-hidden="true">
-              <span className="indicator" data-on={kind === 'route-reserve' && snapshot.reserveRouted} />
-              <span className="device-detail" />
-            </div>
-            <button onClick={() => act(kind)} disabled={!canAct}>{label}</button>
-          </div>
-        ))}
-      </section>
+      <Room canAct={canAct} reserveRouted={snapshot.reserveRouted} onAction={act} />
 
       <div className="workspace">
         <section className="panel">
@@ -125,7 +115,7 @@ function App() {
                   setAt(item.head)
                 }}>{item.id === 1 ? 'Linha original' : 'Linha ' + item.id}</button>
                 <p>{end ? sceneText[end] : 'Em andamento · ' + item.head + ' s'}</p>
-                {origin && <small>Abriu aos {origin.at} s a partir da linha {origin.id}, após {origin.shared} ações compartilhadas.
+                {origin && <small>Abriu aos {origin.at} s a partir da linha {origin.id}, após {origin.shared} {origin.shared === 1 ? 'ação compartilhada' : 'ações compartilhadas'}.
                   {parentAction && <> Na linha {origin.id}, {actionLabel(parentAction.kind)} aos {parentAction.at} s.</>}
                   {childAction && <> Nesta linha, {actionLabel(childAction.kind)} aos {childAction.at} s.</>}
                 </small>}
